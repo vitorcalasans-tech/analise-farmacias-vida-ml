@@ -11,7 +11,7 @@ Estudo de caso em Python com **50.000 vendas** de uma rede de farmácias do Dist
 - Analisei cerca de **R$ 8,1 milhões** em vendas, de jan/2025 a out/2026.
 - **Medicamentos** lideram o faturamento, com R$ 2,54 milhões (31% do total).
 - O faturamento mensal é estável, entre **R$ 350 mil e R$ 387 mil**.
-- O KNN chegou a **99,99%** de acurácia e a Árvore de Decisão a **99,98%**, no mesmo conjunto de teste de 15.000 vendas.
+- Treinei KNN e Árvore de Decisão (acurácia acima de 99,9%) e investiguei o porquê: a classe da venda é uma regra direta de `quantidade × preco_unitario`, então o modelo reaprende essa regra. Identificar esse **vazamento de informação** foi a principal lição do projeto.
 
 ## Dados
 
@@ -48,11 +48,11 @@ O arquivo `data/farmacias_vida_50k.csv` tem 50.000 linhas e 12 colunas:
 
 ![Comparação de modelos](images/03_comparacao_modelos.png)
 
-### Interpretação
+### Interpretação: por que a acurácia é tão alta?
 
 O KNN teve a maior acurácia, mas a diferença para a Árvore de Decisão é mínima. As acurácias são tão altas porque a `classe_venda` é definida a partir do valor da venda, que vem de `quantidade × preco_unitario`. Ou seja, as variáveis de entrada praticamente determinam o alvo, e os dois modelos conseguem aprender essa regra.
 
-Como próximos passos, quero testar o modelo em um cenário mais realista, com variáveis que não definem o alvo diretamente (categoria, filial, forma de pagamento, horário), e avaliar outras métricas além da acurácia, como matriz de confusão, precisão e recall.
+Uma acurácia perto de 100% não significa um modelo ótimo: aqui, ela mostra que o problema, do jeito que foi montado, é trivial. Como próximos passos, quero testar o modelo em um cenário mais realista, com variáveis que não definem o alvo diretamente (categoria, filial, forma de pagamento, horário), e avaliar outras métricas além da acurácia, como matriz de confusão, precisão e recall.
 
 ## Tecnologias
 
